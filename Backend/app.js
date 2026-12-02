@@ -1,7 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const userRoutes = require('./routes/user');
-
+const bookRoutes = require('./routes/book');
 
 mongoose
   .connect(process.env.MONGO_URI)
@@ -24,7 +24,10 @@ app.use((req, res, next) => {
   );
   next();
 });
-app.use('/api/auth', userRoutes);
+const path = require('path');
+app.use('/images', express.static(path.join(__dirname, 'images')));
 
+app.use('/api/auth', userRoutes);
+app.use('/api/books', bookRoutes);
 
 module.exports = app;
