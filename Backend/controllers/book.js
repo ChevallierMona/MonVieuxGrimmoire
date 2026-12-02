@@ -49,6 +49,7 @@ exports.getOneBook = (req, res, next) => {
     .then((book) => res.status(200).json(book))
     .catch((error) => res.status(404).json({ error }));
 };
+
 exports.updateBook = (req, res, next) => {
   const bookObject = req.file
     ? {
@@ -86,6 +87,7 @@ exports.deleteBook = (req, res, next) => {
     })
     .catch((error) => res.status(500).json({ error }));
 };
+
 exports.getBestRating = (req, res, next) => {
   Book.find()
     .sort({ averageRating: -1 })
@@ -97,16 +99,16 @@ exports.getBestRating = (req, res, next) => {
 exports.rateBook = (req, res, next) => {
   const grade = req.body.rating;
   if (typeof grade !== 'number' || grade < 0 || grade > 5) {
-    return res.status(400).json({ error: new Error('La note doit être comprise entre 0 et 5') });
+    return res.status(400).json({ error: 'La note doit être comprise entre 0 et 5' });
   }
 
   Book.findOne({ _id: req.params.id })
     .then((book) => {
       if (!book) {
-        return res.status(404).json({ error: new Error('Livre introuvable') });
+        return res.status(404).json({ error: 'Livre introuvable' });
       }
       if (book.ratings.some((r) => r.userId === req.auth.userId)) {
-        return res.status(400).json({ error: new Error('Livre déjà noté par cet utilisateur') });
+        return res.status(400).json({ error: 'Livre déjà noté par cet utilisateur' });
       }
 
       book.ratings.push({ userId: req.auth.userId, grade });
